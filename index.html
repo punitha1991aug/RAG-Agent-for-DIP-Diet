@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIP Diet AI Assistant — Disciplined & Intelligent Plan</title>
+<link rel="stylesheet" href="frontend/assets/css/styles.css">
+<style>
+/* Floating food cards */
+.food-float {
+  position: relative; display: flex; flex-wrap: wrap; gap: 1rem;
+  justify-content: center; max-width: 420px;
+}
+.food-card-float {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 1rem 1.25rem;
+  display: flex; align-items: center; gap: .7rem;
+  box-shadow: var(--shadow-lg); font-size: .875rem;
+  animation: floatCard 4s ease-in-out infinite;
+}
+.food-card-float:nth-child(2){animation-delay:1s;}
+.food-card-float:nth-child(3){animation-delay:2s;}
+.food-card-float:nth-child(4){animation-delay:0.5s;}
+.food-card-float:nth-child(5){animation-delay:1.5s;}
+.food-card-float:nth-child(6){animation-delay:2.5s;}
+@keyframes floatCard{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+.food-card-icon { font-size: 1.6rem; }
+.food-card-name { font-weight: 700; color: var(--text-primary); font-size: .8rem; }
+.food-card-cal  { font-size: .7rem; color: var(--text-muted); }
+
+/* Benefit card */
+.benefit-card {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 1.5rem; background: var(--white); border-radius: var(--radius-lg);
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+.benefit-icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--green-100); display: flex; align-items: center;
+  justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+}
+.benefit-title { font-weight: 700; margin-bottom: .3rem; }
+.benefit-desc  { font-size: .84rem; color: var(--text-muted); }
+
+/* Step timeline */
+.steps { display: flex; flex-direction: column; gap: 1.25rem; }
+.step-item { display: flex; gap: 1rem; }
+.step-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  font-weight: 800; font-size: .875rem;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.step-line { position: relative; }
+.step-line::after {
+  content: ''; position: absolute; left: 18px; top: 36px;
+  width: 2px; height: calc(100% + 1.25rem);
+  background: var(--green-200);
+}
+.step-item:last-child .step-line::after { display: none; }
+.step-title { font-weight: 700; margin-bottom: .25rem; }
+.step-desc  { font-size: .84rem; color: var(--text-muted); }
+
+/* Principle pill */
+.principle-pill {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 100px; padding: .45rem 1rem;
+  font-size: .82rem; font-weight: 500; color: var(--text-secondary);
+  box-shadow: var(--shadow-sm);
+}
+</style>
+</head>
+<body class="landing-page">
+<div id="toast-container"></div>
+
+<!-- Navigation -->
+<nav class="landing-nav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🥗</div>
+    <span class="nav-logo-text">DIP Diet AI</span>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#benefits">Benefits</a>
+  </div>
+  <div class="nav-cta">
+    <a href="frontend/pages/login.html" class="btn btn-ghost btn-sm">Sign In</a>
+    <a href="frontend/pages/register.html" class="btn btn-primary btn-sm btn-rounded">Get Started Free</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;padding-top:6rem;">
+  <div class="hero-content">
+    <div class="hero-badge">🌿 AI-Powered Diet Guidance</div>
+    <h1 class="hero-title">
+      Your Intelligent<br>
+      <span>DIP Diet</span><br>
+      AI Assistant
+    </h1>
+    <p class="hero-desc">
+      Personalized meal plans, RAG-powered answers from DIP Diet documents, 
+      nutrition tracking, and intelligent food guidance — all in one beautiful app.
+    </p>
+    <div class="hero-actions">
+      <a href="frontend/pages/register.html" class="btn btn-primary btn-xl btn-rounded">
+        🚀 Get Started Free
+      </a>
+      <a href="frontend/pages/chat.html" class="btn btn-outline btn-xl btn-rounded">
+        💬 Try AI Chat
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-value">7+</div>
+        <div class="hero-stat-label">Key Features</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">RAG</div>
+        <div class="hero-stat-label">Powered AI</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">100%</div>
+        <div class="hero-stat-label">DIP Diet Based</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="food-float">
+      <div class="food-card-float">
+        <div class="food-card-icon">🍎</div>
+        <div><div class="food-card-name">Apple</div><div class="food-card-cal">52 kcal / 100g</div></div>
+      </div>
+      <div class="food-card-float">
+        <div class="food-card-icon">🥦</div>
+        <div><div class="food-card-name">Broccoli</div><div class="food-card-cal">34 kcal / 100g</div></div>
+      </div>
+      <div class="food-card-float">
+        <div class="food-card-icon">🍈</div>
+        <div><div class="food-card-name">Papaya</div><div class="food-card-cal">43 kcal / 100g</div></div>
+      </div>
+      <div class="food-card-float">
+        <div class="food-card-icon">🥕</div>
+        <div><div class="food-card-name">Carrot</div><div class="food-card-cal">41 kcal / 100g</div></div>
+      </div>
+      <div class="food-card-float">
+        <div class="food-card-icon">🫐</div>
+        <div><div class="food-card-name">Blueberries</div><div class="food-card-cal">57 kcal / 100g</div></div>
+      </div>
+      <div class="food-card-float">
+        <div class="food-card-icon">🌱</div>
+        <div><div class="food-card-name">Sprouts</div><div class="food-card-cal">30 kcal / 100g</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIP Diet Principles ticker -->
+<div style="background:var(--green-700);padding:1rem 0;overflow:hidden;">
+  <div style="display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;padding:0 2rem;">
+    <div class="principle-pill" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.9);">🍎 Two Meals Per Day</div>
+    <div class="principle-pill" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.9);">🥗 Fruits First at Every Meal</div>
+    <div class="principle-pill" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.9);">💧 3–4 Litres Water Daily</div>
+    <div class="principle-pill" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.9);">🚫 No Dairy, No Refined Foods</div>
+    <div class="principle-pill" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.9);">☀️ 30 Min Morning Sunlight</div>
+    <div class="principle-pill" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.9);">🚶 Daily Exercise</div>
+  </div>
+</div>
+
+<!-- About DIP Diet -->
+<section id="about" class="section" style="background:var(--white);">
+  <div style="max-width:1100px;margin:0 auto;">
+    <h2 class="section-title">What is the <span style="color:var(--primary)">DIP Diet?</span></h2>
+    <p class="section-subtitle">The Disciplined & Intelligent Plan, developed by Dr. Biswaroop Roy Chowdhury, is a science-based nutritional system that heals the body naturally.</p>
+    <div class="grid-2" style="gap:3rem;align-items:center;">
+      <div>
+        <div class="steps">
+          <div class="step-item">
+            <div class="step-num step-line">1</div>
+            <div><div class="step-title">Two-Meal System</div><div class="step-desc">Only two main meals: Lunch at 12 PM and Dinner at 8 PM. The fasting window boosts metabolism and cellular repair.</div></div>
+          </div>
+          <div class="step-item">
+            <div class="step-num step-line">2</div>
+            <div><div class="step-title">Fruits First Protocol</div><div class="step-desc">Every meal begins with a large plate of raw seasonal fruits (min. 500g). This primes digestion and provides natural enzymes.</div></div>
+          </div>
+          <div class="step-item">
+            <div class="step-num step-line">3</div>
+            <div><div class="step-title">Raw Vegetables Second</div><div class="step-desc">The second course is a generous raw vegetable salad with sprouts, nuts, and seeds for fiber and micronutrients.</div></div>
+          </div>
+          <div class="step-item">
+            <div class="step-num step-line">4</div>
+            <div><div class="step-title">Small Cooked Portion Last</div><div class="step-desc">A small portion of whole grain or legumes (cooked without oil) comes last, if needed at all.</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="background:var(--green-50);border-color:var(--green-200);">
+          <h4 style="margin-bottom:1rem;color:var(--green-800);">🌿 DIP Diet at a Glance</h4>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+            <div class="badge badge-green" style="justify-content:flex-start;padding:.5rem .8rem;font-size:.8rem;">✅ All Seasonal Fruits</div>
+            <div class="badge badge-green" style="justify-content:flex-start;padding:.5rem .8rem;font-size:.8rem;">✅ Raw Vegetables</div>
+            <div class="badge badge-green" style="justify-content:flex-start;padding:.5rem .8rem;font-size:.8rem;">✅ Sprouts & Nuts</div>
+            <div class="badge badge-green" style="justify-content:flex-start;padding:.5rem .8rem;font-size:.8rem;">✅ Whole Grains (Limited)</div>
+            <div class="badge badge-red"   style="justify-content:flex-start;padding:.5rem .8rem;font-size:.8rem;">❌ No Dairy Products</div>
+            <div class="badge badge-red"   style="justify-content:flex-start;padding:.5rem .8rem;font-size:.8rem;">❌ No Refined Sugar</div>
+            <div class="badge badge-red"   style="justify-content:flex-start;padding:.5rem .8rem;font-size:.8rem;">❌ No Cooking Oil</div>
+            <div class="badge badge-red"   style="justify-content:flex-start;padding:.5rem .8rem;font-size:.8rem;">❌ No Animal Protein</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features" class="section" style="background:var(--gray-50);">
+  <div style="max-width:1100px;margin:0 auto;">
+    <h2 class="section-title">Everything You Need to <span style="color:var(--primary)">Succeed</span></h2>
+    <p class="section-subtitle">A complete AI-powered platform built on RAG technology for precise, personalized DIP Diet guidance.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <div class="feature-title">RAG-Powered AI Chat</div>
+        <p class="feature-desc">Ask any diet question. Our AI retrieves relevant information from uploaded DIP Diet documents before answering.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🥗</div>
+        <div class="feature-title">Personalized Meal Plans</div>
+        <p class="feature-desc">Get daily and weekly meal plans customized to your health goals, medical conditions, and food preferences.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Nutrition Dashboard</div>
+        <p class="feature-desc">Visual charts showing calories, protein, fiber, water intake, and daily progress tracking.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <div class="feature-title">Document Library</div>
+        <p class="feature-desc">Upload DIP Diet books, recipe guides, nutrition charts as PDF/DOCX/TXT. AI learns from them instantly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <div class="feature-title">Semantic Food Search</div>
+        <p class="feature-desc">Search for any food or nutrition topic and get relevant information retrieved from your uploaded documents.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <div class="feature-title">Smart Notifications</div>
+        <p class="feature-desc">Timely reminders for meal timings, water intake, exercise, and healthy lifestyle habits.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👤</div>
+        <div class="feature-title">Health Profile</div>
+        <p class="feature-desc">Input your age, weight, medical conditions, allergies, and fitness goals for truly personalized guidance.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-title">Admin Control Panel</div>
+        <p class="feature-desc">Manage documents, monitor usage, view users, and maintain the knowledge base from a dedicated admin panel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="section" style="background:var(--white);">
+  <div style="max-width:900px;margin:0 auto;">
+    <h2 class="section-title">How the <span style="color:var(--primary)">AI Works</span></h2>
+    <p class="section-subtitle">Our Retrieval-Augmented Generation (RAG) pipeline ensures every answer is grounded in real DIP Diet knowledge.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;text-align:center;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:.6rem;">
+        <div style="width:60px;height:60px;background:var(--green-100);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">📄</div>
+        <div style="font-weight:700;font-size:.85rem;">Upload Docs</div>
+        <div style="font-size:.75rem;color:var(--text-muted);">PDF, DOCX, TXT</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--green-400);">→</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:.6rem;">
+        <div style="width:60px;height:60px;background:var(--green-100);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">✂️</div>
+        <div style="font-weight:700;font-size:.85rem;">Extract & Split</div>
+        <div style="font-size:.75rem;color:var(--text-muted);">Text chunks</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--green-400);">→</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:.6rem;">
+        <div style="width:60px;height:60px;background:var(--green-100);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🔢</div>
+        <div style="font-weight:700;font-size:.85rem;">Embeddings</div>
+        <div style="font-size:.75rem;color:var(--text-muted);">Vector creation</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--green-400);">→</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:.6rem;">
+        <div style="width:60px;height:60px;background:var(--green-100);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🗄️</div>
+        <div style="font-weight:700;font-size:.85rem;">Vector DB</div>
+        <div style="font-size:.75rem;color:var(--text-muted);">ChromaDB store</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--green-400);">→</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:.6rem;">
+        <div style="width:60px;height:60px;background:var(--green-100);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🔍</div>
+        <div style="font-weight:700;font-size:.85rem;">Retrieve</div>
+        <div style="font-size:.75rem;color:var(--text-muted);">Semantic search</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--green-400);">→</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:.6rem;">
+        <div style="width:60px;height:60px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">✨</div>
+        <div style="font-weight:700;font-size:.85rem;color:var(--primary);">AI Response</div>
+        <div style="font-size:.75rem;color:var(--text-muted);">Personalized</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits -->
+<section id="benefits" class="section" style="background:var(--gray-50);">
+  <div style="max-width:1100px;margin:0 auto;">
+    <h2 class="section-title">Why Use <span style="color:var(--primary)">DIP Diet AI?</span></h2>
+    <p class="section-subtitle">Thousands of people have transformed their health with the DIP Diet. Our AI makes it easier than ever.</p>
+    <div class="grid-2" style="gap:1rem;">
+      <div class="benefit-card">
+        <div class="benefit-icon">🩺</div>
+        <div><div class="benefit-title">Diabetes Management</div><div class="benefit-desc">DIP Diet has helped thousands reverse or control type-2 diabetes naturally through food as medicine.</div></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚖️</div>
+        <div><div class="benefit-title">Natural Weight Loss</div><div class="benefit-desc">Lose weight sustainably without counting calories. The two-meal system naturally reduces intake while maximizing nutrition.</div></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <div><div class="benefit-title">Increased Energy</div><div class="benefit-desc">Raw, enzyme-rich foods improve cellular energy production and reduce fatigue throughout the day.</div></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🧠</div>
+        <div><div class="benefit-title">Mental Clarity</div><div class="benefit-desc">Clean eating eliminates brain fog. Many DIP practitioners report sharper focus and better mood within weeks.</div></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💓</div>
+        <div><div class="benefit-title">Heart Health</div><div class="benefit-desc">No refined oils, no trans fats, no cholesterol-heavy foods. DIP naturally improves cardiovascular markers.</div></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🌿</div>
+        <div><div class="benefit-title">Gut Healing</div><div class="benefit-desc">High fiber from raw fruits and vegetables feeds good bacteria, healing digestive issues and improving absorption.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div style="max-width:600px;margin:0 auto;">
+    <h2>Start Your DIP Diet Journey Today</h2>
+    <p>Create your free account, complete your health profile, and let our AI guide you to a healthier life.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="frontend/pages/register.html" class="btn btn-white btn-xl btn-rounded">
+        🌱 Create Free Account
+      </a>
+      <a href="frontend/pages/login.html" class="btn btn-outline btn-xl btn-rounded" style="color:#fff;border-color:rgba(255,255,255,.5);">
+        Sign In
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">🥗 DIP Diet AI Assistant</div>
+        <p class="footer-desc">An intelligent RAG-based diet assistant powered by the Disciplined & Intelligent Plan (DIP) Diet methodology.</p>
+        <div style="margin-top:1rem;display:flex;gap:.75rem;">
+          <a href="#" class="btn btn-sm" style="background:rgba(255,255,255,.1);color:#fff;">📧 Email</a>
+          <a href="#" class="btn btn-sm" style="background:rgba(255,255,255,.1);color:#fff;">🌐 Website</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="frontend/pages/dashboard.html">Dashboard</a>
+          <a href="frontend/pages/chat.html">AI Chat</a>
+          <a href="frontend/pages/meal-plan.html">Meal Planner</a>
+          <a href="frontend/pages/upload.html">Upload Documents</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">DIP Diet</div>
+        <div class="footer-links">
+          <a href="#">About DIP Diet</a>
+          <a href="#">DIP Principles</a>
+          <a href="#">Success Stories</a>
+          <a href="#">Research</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <div class="footer-links">
+          <a href="#">📧 support@dipdiet.ai</a>
+          <a href="#">📞 +91-XXXXXXXXXX</a>
+          <a href="#">📍 India</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 DIP Diet AI Assistant. Built with ❤️ for healthy living.</span>
+      <span>Powered by RAG + OpenAI</span>
+    </div>
+  </div>
+</footer>
+
+<script src="frontend/assets/js/app.js"></script>
+<script>
+  // Redirect logged-in users
+  if (Auth.isLoggedIn()) {
+    document.querySelectorAll('a[href="frontend/pages/register.html"]').forEach(a => {
+      a.href = 'frontend/pages/dashboard.html';
+      if (a.textContent.includes('Started') || a.textContent.includes('Account')) {
+        a.innerHTML = '📊 Go to Dashboard';
+      }
+    });
+  }
+</script>
+</body>
+</html>
